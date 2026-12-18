@@ -42,7 +42,7 @@ parts not completed.
 • Instructions and results of the Task 2 checks.
 You can work in a copy of the repository provided or in a separate one, documenting how to start
 both components. You can choose build tools and UI libraries.
-Grant repository access to albertoscaravelli@datapizza.tech.
+Grant repository access to the GitHub account [albertoscaravelli-datapizza](https://github.com/albertoscaravelli-datapizza).
 Deliverable 2 — AI usage document
 Prepare a short document in PDF, Word or Markdown that describes:
 1. Tools and activities. Describe how you used Claude Code for activities such as design, writing
