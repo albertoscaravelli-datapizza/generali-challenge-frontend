@@ -1,0 +1,12 @@
+name: generali-frontend-materials
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "127.0.0.1:${FRONTEND_MOCK_PORT:-8000}:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./backend/data:/app/data:ro
