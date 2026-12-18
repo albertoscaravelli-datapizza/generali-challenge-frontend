@@ -1,29 +1,23 @@
-# Generali — materiali della challenge Frontend
+# Generali — Frontend challenge materials
 
-Backend mock FastAPI, PDF e istruzioni per la challenge del pilota riservato ai dipendenti Generali. Tu realizzi il frontend in **React e TypeScript**; il backend è fornito. L'impegno previsto è circa **4 ore**.
+This repository provides a FastAPI mock backend, PDFs and instructions for the Generali employee pilot. You build the frontend in **React and TypeScript**. The expected effort is approximately **four hours**.
 
-Leggi la [traccia della challenge](Test_tecnico_Frontend_Developer.md) per requisiti, uso dell'AI e consegna. È la bozza inviata il 6 novembre 2026: approvazione cliente, accessi, strumenti AI, destinatari e scadenza sono ancora da completare. I materiali tecnici, le scelte e le verifiche vanno raccolti nel repository di consegna, insieme al documento Uso dell'AI o allo storico previsto dalla traccia.
+Read [the challenge instructions](CHALLENGE.md) for requirements, use of Claude Code, deliverables and submission. The deadline is specified in the email accompanying the challenge.
 
-## Collocazione e distribuzione
+## Getting the materials
 
-Questo pacchetto completo è mantenuto nel framework in `materials/frontend/`.
-Esegui i comandi qui sotto da questa cartella, oppure dalla radice del pacchetto
-ZIP estratto. Non occorre clonare un secondo repository.
-
-Il team può preparare lo ZIP dalla radice del framework con:
+Clone this repository after receiving access:
 
 ```bash
-python3 scripts/package_frontend_materials.py --output /tmp/generali-frontend-materials.zip
+git clone https://github.com/albertoscaravelli-datapizza/generali-challenge-frontend.git
+cd generali-challenge-frontend
 ```
 
-Ai partecipanti si fornisce solo questo pacchetto, che contiene backend, PDF e
-istruzioni; le rubriche di valutazione e il portale restano nel framework.
-Gli accessi e gli altri segnaposto della traccia restano da compilare dal team.
+Run the following commands from this repository's root, or from the root of an extracted ZIP download. This package contains the supplied backend, PDFs and participant instructions. Assessment rubrics and example participant solutions are not included.
 
-## Avvio del backend
+## Starting the backend
 
-Con Docker e Docker Compose, da `materials/frontend/` nel framework oppure
-dalla radice dello ZIP estratto:
+With Docker and Docker Compose:
 
 ```bash
 docker compose up --build
@@ -31,15 +25,15 @@ docker compose up --build
 
 - API: [http://localhost:8000/api](http://localhost:8000/api)
 - Swagger: [http://localhost:8000/docs](http://localhost:8000/docs)
-- PDF ammessi: `backend/data/pdfs/bitcoin.pdf`, `unix.pdf`, `attention_is_all_you_need.pdf`.
+- Accepted PDFs: `backend/data/pdfs/bitcoin.pdf`, `unix.pdf` and `attention_is_all_you_need.pdf`.
 
-Usa un'istanza locale per partecipante e mantieni lo stesso hostname (`localhost`) per frontend e backend. La porta 8000 deve essere libera. Per arrestare il backend:
+Use a separate local instance for each participant and the same hostname (`localhost`) for frontend and backend. Port 8000 must be available. To stop the backend:
 
 ```bash
 docker compose down
 ```
 
-In alternativa, con Python 3.12:
+Alternatively, with Python 3.12:
 
 ```bash
 cd backend
@@ -49,62 +43,62 @@ python -m pip install -e '.[test]'
 python -m uvicorn src.app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Puoi creare il frontend in una sottocartella o in un repository separato. Documenta come impostare l'URL del backend e come avviare entrambe le parti. Per la consegna è richiesto il Dockerfile del frontend; Docker Compose per il frontend è opzionale.
+You can create your frontend in a subdirectory or a separate repository. Document how to configure the backend URL and start both components. A frontend Dockerfile is required; Docker Compose for the frontend is optional.
 
-## Login e cookie
+## Login and cookies
 
-`POST /api/auth/login` riceve `{"user_id":"test-user"}` e imposta il cookie HttpOnly `user_id`. Lo user ID deve contenere da 1 a 100 caratteri alfanumerici, trattini o underscore; input invalidi restituiscono 422. Non sono previste password né registrazione.
+`POST /api/auth/login` accepts `{"user_id":"test-user"}` and sets the HttpOnly `user_id` cookie. User IDs must contain 1–100 alphanumeric characters, hyphens or underscores; invalid input returns 422. Passwords and registration are not provided.
 
-Le altre API richiedono il cookie. Nelle richieste dal frontend includi le credenziali, ad esempio `credentials: "include"` con `fetch`; il cookie HttpOnly è gestito dal browser. Per mostrare un PDF protetto considera anche il modo in cui il viewer invia il cookie. Se usi un proxy di sviluppo, documentane la configurazione. Non alternare `localhost` e `127.0.0.1` tra frontend e backend.
+The other APIs require the cookie. Include credentials in frontend requests, for example `credentials: "include"` with `fetch`; the browser manages the HttpOnly cookie. When displaying a protected PDF, consider how the viewer sends the cookie. Document any development proxy configuration. Do not alternate between `localhost` and `127.0.0.1` across frontend and backend.
 
 ## API
 
-| Endpoint | Comportamento |
+| Endpoint | Behaviour |
 | --- | --- |
-| `POST /api/documents/` | Multipart, campo ripetibile `files`. Accetta esclusivamente i contenuti dei tre PDF forniti, riconosciuti con SHA-256; restituisce `documents` con ID e metadati. |
-| `GET /api/documents/?limit=20&offset=0` | Lista paginata dei documenti. `limit` tra 1 e 100, `offset` non negativo. |
-| `GET /api/documents/{id}` | Metadati di un documento. |
-| `GET /api/documents/{id}/file` | PDF da usare per anteprima o download. |
-| `POST /api/chat/` | Body `{"query":"Riassumi il documento"}`; risposta `application/x-ndjson`. Query non vuota, massimo 10.000 caratteri. |
-| `GET /api/chat/?limit=20&offset=0` | Storico dell'utente indicato dal cookie. Ogni elemento è un singolo scambio domanda/risposta. |
-| `GET /api/chat/{id}` | Dettaglio dello scambio, con `query`, `response` e citazioni se presenti. |
+| `POST /api/documents/` | Multipart request with the repeatable `files` field. Accepts only the contents of the three supplied PDFs, recognised by SHA-256. Returns `documents` with IDs and metadata. |
+| `GET /api/documents/?limit=20&offset=0` | Paginated document list. `limit` must be between 1 and 100; `offset` must be non-negative. |
+| `GET /api/documents/{id}` | Document metadata. |
+| `GET /api/documents/{id}/file` | PDF for preview or download. |
+| `POST /api/chat/` | Body: `{"query":"Summarise the document"}`. Returns `application/x-ndjson`. The query must be non-empty and at most 10,000 characters. |
+| `GET /api/chat/?limit=20&offset=0` | History for the user identified by the cookie. Each item represents one question/answer exchange. |
+| `GET /api/chat/{id}` | Exchange details, including `query`, `response` and citations when available. |
 
-Il campo opzionale `history` della richiesta chat è accettato dal modello di input, ma il generatore mock non lo utilizza. Per gli input e gli errori HTTP consulta anche Swagger. Gli eventi dello stream sono descritti sotto.
+The input model accepts an optional `history` field, but the mock generator does not use it. See Swagger for input schemas and HTTP errors. Streaming events are described below.
 
-## Stream NDJSON e citazioni
+## NDJSON stream and citations
 
-Ogni riga terminata da newline contiene un oggetto JSON. I blocchi letti dalla rete possono contenere righe parziali o più righe; non coincidono necessariamente con gli eventi.
+Each newline-terminated line contains one JSON object. Network chunks can contain partial lines or several lines; chunks do not necessarily correspond to events.
 
 ```json
-{"type":"content","delta":"Testo progressivo"}
+{"type":"content","delta":"Progressively generated text"}
 {"type":"citations","references":[{"document_id":"...","filename":"bitcoin.pdf","page_number":1,"text_quote":"...","bounding_regions":[{"page_number":1,"rects_in":[[1.0,2.0,3.0,0.5]]}]}]}
 ```
 
-- `content`: aggiungi `delta` alla risposta. Il contenuto comprende Markdown e HTML: la traccia richiede un rendering protetto da XSS.
-- `citations`: associa `references` alla risposta della richiesta corretta. Senza documenti caricati questo evento non viene emesso. Una lista di riferimenti può anche essere vuota.
-- `error`: un errore del generatore può arrivare come `{"type":"error","message":"..."}` all'interno di una risposta HTTP 200. È distinto da un errore HTTP o di trasporto.
-- Non esiste un evento `done`: la fine regolare è la chiusura dello stream. Lo scambio viene salvato nello storico alla fine della generazione; una risposta interrotta non garantisce un record completo nello storico.
+- `content`: append `delta` to the answer. Content includes Markdown and HTML; the challenge requires XSS-safe rendering.
+- `citations`: associate `references` with the correct request's answer. This event is not emitted when no documents have been uploaded. A references list can also be empty.
+- `error`: generator errors can arrive as `{"type":"error","message":"..."}` within an HTTP 200 response. This is distinct from HTTP and transport errors.
+- There is no `done` event: normal completion is signalled by stream closure. The exchange is saved to history when generation finishes. An interrupted response does not guarantee a complete history record.
 
-Ogni riferimento riporta documento, pagina, citazione testuale e `bounding_regions`. Le pagine sono numerate a partire da 1. Ogni rettangolo `rects_in` è `[x, y, larghezza, altezza]` **in pollici**, con origine in alto a sinistra, e possono esserci più regioni/rettangoli. Non si tratta di coordinate normalizzate tra 0 e 1. Per un overlay considera scala e dimensioni della pagina visualizzata. La traccia ammette anche una rappresentazione comprensibile con coordinate testuali.
+Each reference includes a document, page, quoted text and `bounding_regions`. Page numbering starts at 1. Each `rects_in` rectangle is `[x, y, width, height]` **in inches**, with the origin at the top left. Multiple regions and rectangles are possible. Coordinates are not normalised to the range 0–1. For overlays, account for the scale and dimensions of the displayed page. The challenge also permits understandable textual coordinates.
 
-## Limiti del mock
+## Mock limitations
 
-- Testi e citazioni sono predefiniti e scelti casualmente: non misurano la pertinenza semantica della domanda o la qualità di un modello AI.
-- I documenti sono condivisi nell'istanza; lo storico è filtrato per `user_id`. Il login verifica solo la presenza e il formato di un identificativo, senza autenticazione reale. Ogni partecipante usa la propria istanza locale.
-- Documenti e storico sono in memoria e si perdono al riavvio. Non è prevista la cancellazione dei documenti; riavvia il backend per ripartire da uno stato vuoto.
-- Lo storico contiene scambi singoli, non conversazioni multi-turno gestite dal backend.
-- Un PDF fornito e rinominato viene riconosciuto per contenuto e restituito con il nome canonico. `page_count` contiene il numero di pagine del PDF fornito.
+- Text and citations are predefined and selected randomly. They do not measure semantic relevance or AI model quality. The supplied mock responses are in English.
+- Documents are shared within an instance; history is filtered by `user_id`. Login checks only an identifier's presence and format and is not real authentication. Each participant uses a separate local instance.
+- Documents and history are held in memory and disappear on restart. Document deletion is not provided; restart the backend to begin with an empty state.
+- History contains individual exchanges, not backend-managed multi-turn conversations.
+- A supplied PDF is recognised by content even if renamed, and is returned with its canonical filename. `page_count` contains the supplied PDF's page count.
 
-Queste caratteristiche del backend fanno parte del materiale fornito: documentale nel tuo README quando influenzano il comportamento del frontend.
+These behaviours are part of the supplied backend. Document them in your README when they affect your frontend.
 
-## Verifiche backend
+## Backend checks
 
-Dopo l'installazione locale con l'extra `test`, dalla cartella `backend`:
+After installing locally with the `test` extra, run from the `backend` directory:
 
 ```bash
 python -m pytest -q
 ```
 
-La suite verifica login e validazione, protezione delle route, upload, paginazione, recupero PDF anche dopo una rinomina, metadati, streaming con bounding regions e salvataggio nello storico. Sono verifiche API: non sostituiscono le prove del frontend su cookie, rendering, interruzioni e gestione dello stato.
+The suite covers login and validation, route protection, upload, pagination, PDF retrieval after renaming, metadata, streaming with bounding regions and history storage. These API checks do not replace frontend checks on cookies, rendering, interruptions and state management.
 
-I numeri di pagina dei tre PDF sono metadati del dataset fisso in `backend/src/utils.py`; chi mantiene i materiali deve aggiornarli se sostituisce i PDF.
+The page counts for the three PDFs are fixed dataset metadata in `backend/src/utils.py`. Material maintainers must update these values if they replace the PDFs.

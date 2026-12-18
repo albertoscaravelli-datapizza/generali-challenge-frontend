@@ -23,58 +23,58 @@ class ChatRequest(BaseModel):
 # Mock content for generation, deliberately containing Markdown and HTML
 MOCK_RESPONSES = [
     """
-## Analisi del documento
+## Document analysis
 
-Di seguito una sintesi in formato **Markdown**:
+Below is a summary in **Markdown**:
 
-- **Oggetto**: Contratto di fornitura
-- **Parti coinvolte**: Cliente, Fornitore
-- **Sezioni chiave**:
-  1. Introduzione
-  2. Termini economici
-  3. Clausole di riservatezza
+- **Subject**: Supply agreement
+- **Parties involved**: Customer, Supplier
+- **Key sections**:
+  1. Introduction
+  2. Financial terms
+  3. Confidentiality clauses
 
-| Voce   | Valore      |
+| Item   | Value      |
 |--------|-------------|
-| Importo| 10.000 €    |
-| Scadenza | 31/12/2025 |
+| Amount| €10,000    |
+| Due date | 31/12/2025 |
 
-Esempio di snippet HTML:
+Example HTML snippet:
 
 <table>
-  <tr><th>Campo</th><th>Valore</th></tr>
-  <tr><td>Stato</td><td><strong>Approvato</strong></td></tr>
+  <tr><th>Field</th><th>Value</th></tr>
+  <tr><td>Status</td><td><strong>Approved</strong></td></tr>
 </table>
 """,
     """
-### Riepilogo del report trimestrale
+### Quarterly report summary
 
-I punti principali sono:
+Key points:
 
-- Ricavi in crescita del **15%** rispetto al trimestre precedente
-- Margine operativo lordo stabile
-- Riduzione dei costi fissi grazie all'automazione
+- Revenue increased by **15%** compared with the previous quarter
+- Stable gross operating margin
+- Lower fixed costs through automation
 
-Snippet HTML per una lista non ordinata:
+HTML snippet for an unordered list:
 <ul>
-  <li><strong>Area</strong>: Vendite</li>
-  <li><strong>Periodo</strong>: Q1 2025</li>
-  <li><strong>Note</strong>: Dati preliminari</li>
+  <li><strong>Area</strong>: Sales</li>
+  <li><strong>Period</strong>: Q1 2025</li>
+  <li><strong>Note</strong>: Preliminary data</li>
 </ul>
 """,
     """
-### Verifica di conformità
+### Compliance review
 
-Secondo le linee guida di sicurezza:
+According to the security guidelines:
 
-1. Tutti i dati sensibili devono essere cifrati **at rest** e **in transit**.
-2. Gli accessi devono essere tracciati con un sistema di **audit log**.
+1. All sensitive data must be encrypted **at rest** and **in transit**.
+2. Access must be tracked through an **audit log**.
 
-Tabella HTML di esempio:
+Example HTML table:
 <table>
-  <tr><th>Requisito</th><th>Stato</th></tr>
-  <tr><td>Cifratura dati</td><td><strong>OK</strong></td></tr>
-  <tr><td>Audit log</td><td><strong>In corso</strong></td></tr>
+  <tr><th>Requirement</th><th>Status</th></tr>
+  <tr><td>Data encryption</td><td><strong>OK</strong></td></tr>
+  <tr><td>Audit log</td><td><strong>In progress</strong></td></tr>
 </table>
 """,
 ]
